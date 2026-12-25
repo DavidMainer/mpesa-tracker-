@@ -464,7 +464,7 @@
 
     <!-- HOW APEX WORKS (subtle loop) -->
     <div class="howto-section">
-      <div class="howto-label">How Apex works</div>
+      <div class="howto-label">How Apex app works</div>
       <div class="howto-track">
         <div class="howto-step" data-step="0"><div class="howto-step-icon"><i data-lucide="message-square"></i></div><span>SMS</span></div>
         <div class="howto-connector"></div>
@@ -631,11 +631,11 @@
     try {
       const { data, error } = await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'com.apex://callback', skipBrowserRedirect: true } });
       if (error) { errorEl.textContent = error.message; errorEl.style.display = 'block'; return; }
-      if (window.Capacitor?.Plugins?.Browser) await window.Capacitor.Plugins.Browser.open({ url: data.url });
+      if (window.CapaciTtor?.Plugins?.Browser) await window.Capacitor.Plugins.Browser.open({ url: data.url });
       else window.open(data.url, '_system');
     } catch (err) { errorEl.textContent = err.message || 'Google login failed.'; errorEl.style.display = 'block'; }
   });
-
+          
   // === BALANCE TOGGLE ===
   document.getElementById('balance-toggle').addEventListener('click', () => {
     balanceVisible = !balanceVisible;
@@ -712,7 +712,7 @@
   document.getElementById('setting-signout').addEventListener('click', doLogout);
   document.getElementById('sidebar-signout').addEventListener('click', () => { closeSidebar(); doLogout(); });
 
-  // === UI HELPERS ===
+  // === UI HELPERS ===   
   function showDashboard(user, profile) {
     currentUser = user;
     document.getElementById('auth-screen').classList.add('hidden');
@@ -742,7 +742,7 @@
     document.getElementById('password').value = '';
     closeSidebar();
     lucide.createIcons();
-  }
+  }     
 
   // === DEEP LINK ===
   async function handleDeepLink(url) {
@@ -768,7 +768,7 @@
     supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session) showDashboard(session.user);
       if (event === 'SIGNED_OUT') showAuth();
-    });
+    });                                                                     
 
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
